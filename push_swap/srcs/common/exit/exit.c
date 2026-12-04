@@ -51,7 +51,12 @@ void	free_all(t_mem *mem, int *min_a, int *min_b)
 void	error(t_mem *mem, int print_option, int *min_a, int *min_b)
 {
 	if (print_option == 1)
+	{
 		write(2, "Error\n", 6);
+		free_stack(mem->a);
+		free_stack(mem->b);
+		free(mem);
+		exit(EXIT_FAILURE);
+	}
 	free_all(mem, min_a, min_b);
-	exit (EXIT_FAILURE);
 }
