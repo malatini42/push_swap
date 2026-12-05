@@ -1,27 +1,40 @@
-# push_swap 📚
+# 🧩 push_swap — trier avec un jeu d’instructions limité
 
-Push_swap 2021 - (Common Core).
+> Le défi n’est pas seulement de trier : c’est de produire une suite d’opérations aussi courte que possible.
 
-The aim is to sort data stacks, using the lowest possible number of actions.
+![Aperçu animé de push_swap](./push_swap.gif)
 
-- Actual Status : validated.
-- Result : 125%
+## 🎯 Le défi
 
-[Watch](https://youtu.be/Q-MtspTmFSs)
+Le programme reçoit une liste d’entiers et manipule deux piles avec un ensemble restreint d’opérations (`sa`, `pb`, `ra`, `rra`, etc.). Il doit terminer avec la pile A triée, en limitant le nombre de mouvements.
 
-To install vizualizer's needed dependency on macOS:
+Le dépôt sépare le parsing, les opérations communes, les petits cas et la stratégie pour les suites plus longues. Il comprend aussi le bonus `checker`, qui rejoue une suite d’opérations et vérifie son résultat.
+
+## 🧠 Notions travaillées
+
+- piles et invariants de données;
+- validation d’arguments : doublons, nombres invalides et limites;
+- conception d’une stratégie et coût des opérations;
+- optimisation par choix des rotations;
+- séparation entre générateur de solution et vérificateur.
+
+## 🛠️ Compiler, trier et vérifier
 
 ```sh
-brew install python-tk
+cd push_swap
+make
+./push_swap 5 2 4 1 3
 ```
 
-To use the visualizer, run `make` in the push_swap folder, than :
+Pour construire le vérificateur et lui transmettre les opérations :
 
 ```sh
-python3 python_visualizer.py `ruby -e "puts (-50..50).to_a.shuffle.join(' ')"`
+make bonus
+./push_swap 5 2 4 1 3 | ./checker 5 2 4 1 3
 ```
 
-![fullAlgorithm](https://github.com/malatinipro/push_swap/assets/77189438/b606fbf9-5715-470d-a632-4710e7b1b89a)
-<img width="1055" alt="visualizer" src="https://github.com/malatinipro/push_swap/assets/77189438/a6bb0965-e178-4ba2-95f9-60a251264115">
-<img width="1420" alt="test" src="https://github.com/malatinipro/push_swap/assets/77189438/8cbac07d-896b-4c6e-ba14-19b22f1817d4">
-<img width="1407" alt="norminette" src="https://github.com/malatinipro/push_swap/assets/77189438/0fe74deb-ae4f-49b0-906d-74677fedb439">
+Le projet comprend un visualiseur Python/Tkinter. La cible historique s’écrit `make vizualize` (orthographe du Makefile) et utilise également Ruby pour générer une entrée aléatoire.
+
+## 📅 Repère historique
+
+Projet réalisé en **2021**; la version archivée indique une validation à **125 %** selon le barème de l’époque. Les captures montrent l’algorithme, le visualiseur et une passe de tests.
