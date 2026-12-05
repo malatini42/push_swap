@@ -91,6 +91,6 @@ int	read_args(int argc, char **argv, t_mem *mem)
 		i++;
 	}
 	if (!(mem->a->first))
-		error(mem, 0, NULL, NULL);
+		error(mem, 1, NULL, NULL);
 	return (args);
 }
