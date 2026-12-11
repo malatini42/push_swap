@@ -1,0 +1,19 @@
+name: C CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  build-and-test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build mandatory and bonus programs
+        run: make -C push_swap fclean all bonus
+      - name: Run regression tests
+        run: make -C push_swap test
