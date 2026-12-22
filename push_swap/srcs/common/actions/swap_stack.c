@@ -19,7 +19,7 @@ void	swap_ab(t_stack *sta)
 
 	if (!sta)
 		return ;
-	if (stack_length(sta) >= 2)
+	if (sta->first && sta->first->next)
 	{
 		elem = sta->first;
 		second = sta->first->next->next;

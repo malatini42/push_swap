@@ -17,7 +17,7 @@ void	rotate_stack(t_stack *sta)
 	t_s_elem	*last;
 	t_s_elem	*tmp;
 
-	if (!sta)
+	if (!sta || !sta->first || !sta->first->next)
 		return ;
 	last = last_element(sta);
 	tmp = sta->first;

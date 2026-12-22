@@ -12,45 +12,35 @@
 
 #include <common/common.h>
 
-int	ft_isalpha(int c)
-{
-	if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
-		return (1);
-	return (0);
-}
-
 int	ft_isdigit(int c)
 {
-	if (c >= '0' && c <= '9')
-		return (1);
-	return (0);
+	return (c >= '0' && c <= '9');
 }
 
 long	push_atoi(char *str, t_mem *mem)
 {
-	long	i;
-	long	max;
-	long	sign;
-	long	result;
+	long long	result;
+	long long	limit;
+	int			sign;
 
-	i = 0;
-	max = 0;
 	sign = 1;
+	if (*str == '-')
+		sign = -1;
+	if (*str == '-' || *str == '+')
+		str++;
+	if (!ft_isdigit(*str))
+		error(mem);
+	limit = INT_MAX;
+	if (sign < 0)
+		limit = -(long long)INT_MIN;
 	result = 0;
-	while (str[i] == '-' || str[i] == '+')
+	while (ft_isdigit(*str))
 	{
-		if (ft_isalpha(str[i]) || max >= 1)
-			error(mem, 1, NULL, NULL);
-		if (str[i] == '-')
-			sign = -sign;
-		max++;
-		i++;
+		if (result > (limit - (*str - '0')) / 10)
+			error(mem);
+		result = result * 10 + (*str++ - '0');
 	}
-	if (!str[i] || !ft_isdigit(str[i]))
-		error(mem, 1, NULL, NULL);
-	while (ft_isdigit(str[i]))
-		result = result * 10 + (str[i++] - '0');
-	if (str[i] && !(ft_isdigit(str[i])) && str[i] != ' ')
-		error(mem, 1, NULL, NULL);
+	if (*str && *str != ' ')
+		error(mem);
 	return (result * sign);
 }

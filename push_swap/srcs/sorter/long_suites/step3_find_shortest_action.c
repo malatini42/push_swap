@@ -12,76 +12,70 @@
 
 #include <sorter/sorter.h>
 
-int	optimize_actions(int c_a, int c_b)
+int	optimize_actions(int a, int b)
 {
-	if (c_a > 0 && c_b > 0)
-		return (abs_value(c_a) + abs_value(c_b) - min(c_a, c_b));
-	else if (c_a < 0 && c_b < 0)
-		return (abs_value(c_a) + abs_value(c_b) + max(c_a, c_b));
-	else
-		return (abs_value(c_a) + abs_value(c_b));
-	return (SUCCESS);
+	if ((a > 0 && b > 0) || (a < 0 && b < 0))
+		return (max(abs_value(a), abs_value(b)));
+	return (abs_value(a) + abs_value(b));
 }
 
-void	init_variables(int *i, int *pos, bool *end)
+static int	where_to_insert(t_stack *a, int x)
 {
-	*i = 1;
-	*pos = 0;
-	*end = false;
-	return ;
-}
-
-int	where_to_insert(t_stack *sta, int x, t_s_elem *tmp, t_s_elem *prev)
-{
+	t_s_elem	*prev;
+	t_s_elem	*next;
 	int			i;
-	int			pos;
-	bool		end;
 
-	init_variables(&i, &pos, &end);
-	while (prev && !end)
+	prev = a->first;
+	i = 1;
+	while (prev->next)
 	{
-		if (tmp == NULL)
-		{
-			tmp = sta->first;
-			end = true;
-		}
-		if ((x > prev->t_i && x < tmp->t_i)
-			|| (prev->t_i > tmp->t_i && (x < tmp->t_i || x > prev->t_i)))
-			pos = i;
+		next = prev->next;
+		if ((prev->t_i < x && x < next->t_i)
+			|| (prev->t_i > next->t_i && (x < next->t_i || x > prev->t_i)))
+			return (i);
+		prev = next;
 		i++;
-		prev = tmp;
-		tmp = tmp->next;
 	}
-	if (pos > stack_length(sta) / 2)
-		pos -= stack_length(sta);
-	return (pos);
+	return (0);
+}
+
+static void	consider(t_params *params, int a, int b)
+{
+	int	cost;
+
+	cost = optimize_actions(a, b);
+	if (cost < params->min_move)
+	{
+		params->min_move = cost;
+		params->best = params->elem;
+		params->min_a = a;
+		params->min_b = b;
+	}
 }
 
 t_s_elem	*evaluate_actions(t_mem *mem, t_params *params)
 {
-	t_s_elem	*tmp;
-	t_s_elem	*prev;
+	int	len_a;
+	int	len_b;
+	int	a;
+	int	b;
 
-	params->c_for_b = 0;
-	params->min_move = 0xFFFFFFF;
-	while (params->elem)
+	len_a = stack_length(mem->a);
+	len_b = stack_length(mem->b);
+	b = 0;
+	params->min_move = INT_MAX;
+	while (params->elem && params->min_move)
 	{
-		tmp = mem->a->first->next;
-		prev = mem->a->first;
-		params->c_for_a = where_to_insert(mem->a, params->elem->t_i, tmp, prev);
-		params->action_b = params->c_for_b;
-		if (params->c_for_b > stack_length(mem->b) / 2)
-			params->action_b -= stack_length(mem->b);
-		params->total = optimize_actions(params->c_for_a, params->action_b);
-		if (params->total < params->min_move)
+		if (min(b, len_b - b) < params->min_move)
 		{
-			params->min_move = params->total;
-			params->best = params->elem;
-			params->min_a = params->c_for_a;
-			params->min_b = params->action_b;
+			a = where_to_insert(mem->a, params->elem->t_i);
+			consider(params, a, b);
+			consider(params, a - len_a, b - len_b);
+			consider(params, a - len_a, b);
+			consider(params, a, b - len_b);
 		}
 		params->elem = params->elem->next;
-		params->c_for_b++;
+		b++;
 	}
 	return (params->best);
 }

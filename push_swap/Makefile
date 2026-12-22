@@ -20,8 +20,7 @@ SRCS_COMMON = srcs/common/stack/stack_utils0.c \
 	srcs/common/actions/swap_stack.c \
 	srcs/common/parsing/parsing_utils.c \
 	srcs/common/exit/exit.c
-SRCS_CHECKER = srcs/checker_bonus/get_next_line.c \
-	srcs/checker_bonus/get_next_line_utils.c \
+SRCS_CHECKER = srcs/checker_bonus/read_actions.c \
 	srcs/checker_bonus/main.c
 OBJS_SORTER = $(SRCS_SORTER:.c=.o)
 OBJS_COMMON = $(SRCS_COMMON:.c=.o)
@@ -39,7 +38,7 @@ $(NAME): $(OBJS_COMMON) $(OBJS_SORTER)
 $(NAME_CHECKER): $(OBJS_COMMON) $(OBJS_CHECKER)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -I$(INCLUDE) -o $@ $^
 
-%.o: %.c
+%.o: %.c $(wildcard $(INCLUDE)/*/*.h)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -I$(INCLUDE) -c $< -o $@
 
 bonus: $(NAME_CHECKER)
