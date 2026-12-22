@@ -21,7 +21,7 @@ void	sort_two(t_stack *a, t_mem *mem)
 	elem = a->first;
 	if (elem->value > elem->next->value)
 		sa(a, 1, mem);
-	free_all(mem, NULL, NULL);
+	free_all(mem);
 }
 
 void	sort_three(t_stack *a, t_mem *mem)
@@ -31,7 +31,7 @@ void	sort_three(t_stack *a, t_mem *mem)
 	int				three;
 
 	if (!a || !mem)
-		error(mem, 1, NULL, NULL);
+		error(mem);
 	one = a->first->value;
 	two = a->first->next->value;
 	three = a->first->next->next->value;
@@ -85,29 +85,29 @@ void	sort_more_three(t_stack *a, t_stack *b, t_mem *mem)
 	}
 	pa(b, a, 1, mem);
 	if (is_empty_stack(mem->a))
-		error(mem, 1, NULL, NULL);
-	free_all(mem, NULL, NULL);
+		error(mem);
+	free_all(mem);
 }
 
 int	small_cases(t_stack *a, t_stack *b, t_mem *mem)
 {
 	if (stack_length(a) == 1)
 	{
-		free_all(mem, NULL, NULL);
+		free_all(mem);
 	}
 	else if (stack_length(a) == 2)
 		sort_two(a, mem);
 	else if (stack_length(a) == 3)
 	{
 		sort_three(a, mem);
-		free_all(mem, NULL, NULL);
+		free_all(mem);
 	}
 	else
 		sort_more_three(a, b, mem);
 	if (is_empty_stack(mem->a))
-		error(mem, 1, NULL, NULL);
+		error(mem);
 	if (is_empty_stack(mem->a))
-		error(mem, 1, NULL, NULL);
-	free_all(mem, NULL, NULL);
+		error(mem);
+	free_all(mem);
 	return (SUCCESS);
 }

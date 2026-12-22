@@ -17,7 +17,7 @@ void	reverse_rotate(t_stack *sta)
 	t_s_elem	*prev;
 	t_s_elem	*elem;
 
-	if (!sta->first || !sta->first->next || !sta)
+	if (!sta || !sta->first || !sta->first->next)
 		return ;
 	elem = sta->first;
 	while (elem->next)
@@ -55,6 +55,6 @@ void	rrr(t_stack *a, t_stack *b, int print_option, t_mem *mem)
 	reverse_rotate(b);
 	if (print_option == 1)
 		write(1, "rrr\n", 4);
-	mem->action_count--;
+	mem->action_count++;
 	return ;
 }

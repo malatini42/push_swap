@@ -46,7 +46,13 @@ t_mem	*init_mem(void)
 	a = (t_stack *)malloc(sizeof(t_stack));
 	b = (t_stack *)malloc(sizeof(t_stack));
 	if (!mem || !a || !b)
-		exit (EXIT_FAILURE);
+	{
+		free(a);
+		free(b);
+		free(mem);
+		write(2, "Error\n", 6);
+		exit(EXIT_FAILURE);
+	}
 	a->first = NULL;
 	b->first = NULL;
 	mem->action_count = 0;
@@ -60,17 +66,18 @@ int	push_args(char *string, t_mem *mem, int *args)
 	long	x;
 	bool	space;
 
+	while (*string == ' ')
+		string++;
+	if (!*string)
+		error(mem);
 	space = true;
 	while (*string)
 	{
 		if (space && *string != ' ')
 		{
 			x = push_atoi(string, mem);
-			if (x > INT_MAX || x < INT_MIN)
-				error(mem, 1, NULL, NULL);
 			push_end(mem->a, x, mem);
 			(*args)++;
-			check_duplicates(mem);
 		}
 		space = *string == ' ';
 		string++;
@@ -91,6 +98,6 @@ int	read_args(int argc, char **argv, t_mem *mem)
 		i++;
 	}
 	if (!(mem->a->first))
-		error(mem, 1, NULL, NULL);
+		error(mem);
 	return (args);
 }

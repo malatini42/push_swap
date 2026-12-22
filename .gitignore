@@ -1,3 +1,4 @@
-*/*.o
-*/*push_swap
-*/*.vscode
+*.o
+/push_swap/push_swap
+/push_swap/checker
+.vscode/

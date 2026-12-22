@@ -14,15 +14,10 @@
 
 void	algorithm(t_mem *mem)
 {
-	t_stack		*cpy;
 	t_params	params;
 
 	params = init_params(mem);
-	cpy = cpy_stack(mem->a, mem, &params);
-	bubble_sort_it(cpy);
-	set_target_index_cpy(cpy);
-	set_target_index(cpy);
-	free_stack(cpy);
+	set_target_index(mem->a);
 	set_keep(mem);
 	push_keep_false_b(mem);
 	while (!is_empty_stack(mem->b))
@@ -34,8 +29,8 @@ void	algorithm(t_mem *mem)
 	if (!(is_on_top(mem->a, smallest(mem->a))))
 		bring_to_top(mem->a, smallest(mem->a), mem);
 	if (is_empty_stack(mem->a))
-		error(mem, 1, NULL, NULL);
-	free_all(mem, NULL, NULL);
+		error(mem);
+	free_all(mem);
 }
 
 int	main(int argc, char **argv)
@@ -48,14 +43,14 @@ int	main(int argc, char **argv)
 	{
 		red_args = read_args(argc, argv, mem);
 		if (is_empty_stack(mem->a))
-			error(mem, 1, NULL, NULL);
+			error(mem);
 		if (is_sorted_stack(mem->a))
-			free_all(mem, NULL, NULL);
+			free_all(mem);
 		if (red_args <= 5)
 			small_cases(mem->a, mem->b, mem);
 		else
 			algorithm(mem);
 	}
-	error(mem, 0, NULL, NULL);
+	free_all(mem);
 	return (0);
 }

@@ -22,16 +22,6 @@ int	ft_strcmp(char *s1, char *s2)
 	return (s1[i] - s2[i]);
 }
 
-int	ft_strlen(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i] != '\0')
-		i++;
-	return (i);
-}
-
 int	execute_read_action(char *action, t_mem *mem)
 {
 	if (!ft_strcmp(action, "rb"))
@@ -50,42 +40,30 @@ int	execute_read_action(char *action, t_mem *mem)
 		sb(mem->b, 0, mem);
 	else if (!ft_strcmp(action, "ss"))
 		ss(mem->a, mem->b, 0, mem);
-	else if (!ft_strcmp(action, "pa") && !is_empty_stack(mem->b))
+	else if (!ft_strcmp(action, "pa"))
 		pa(mem->b, mem->a, 0, mem);
-	else if (!ft_strcmp(action, "pb") && !is_empty_stack(mem->a))
+	else if (!ft_strcmp(action, "pb"))
 		pb(mem->a, mem->b, 0, mem);
 	else if (!ft_strcmp(action, "ra"))
 		ra(mem->a, 0, mem);
 	else
-		error(mem, 1, NULL, NULL);
+		error(mem);
 	return (SUCCESS);
 }
 
 int	main(int argc, char **argv)
 {
 	t_mem	*mem;
-	char	*action_messages;
 
+	if (argc < 2)
+		return (0);
 	mem = init_mem();
-	if (argc >= 2)
-	{
-		read_args(argc, argv, mem);
-		while (get_next_line(0, &action_messages, mem))
-		{
-			execute_read_action(action_messages, mem);
-			free(action_messages);
-		}
-		if (is_sorted_stack(mem->a) && is_empty_stack(mem->b))
-		{
-			write(1, "OK\n", 3);
-			free_all(mem, NULL, NULL);
-		}
-		else
-		{
-			write(1, "KO\n", 3);
-			error(mem, 0, NULL, NULL);
-		}
-	}
-	error(mem, 0, NULL, NULL);
+	read_args(argc, argv, mem);
+	read_actions(mem);
+	if (is_empty_stack(mem->b) && is_sorted_stack(mem->a))
+		write(1, "OK\n", 3);
+	else
+		write(1, "KO\n", 3);
+	free_all(mem);
 	return (0);
 }

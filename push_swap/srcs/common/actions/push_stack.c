@@ -19,76 +19,31 @@ void	push_other_stack(t_stack *one, t_stack *two)
 	if (is_empty_stack(one))
 		return ;
 	elem = one->first;
-	if (stack_length(one) && stack_length(two))
-	{
-		one->first = one->first->next;
-		elem->next = two->first;
-		two->first = elem;
-	}
-	else if (!(stack_length(two)) && stack_length(one))
-	{
-		one->first = one->first->next;
-		elem->next = NULL;
-		two->first = elem;
-	}
-	return ;
+	one->first = elem->next;
+	elem->next = two->first;
+	two->first = elem;
 }
 
 void	push_end(t_stack *sta, int x, t_mem *mem)
 {
+	t_s_elem	**link;
 	t_s_elem	*elem;
-	t_s_elem	*temp;
 
-	elem = (t_s_elem *)malloc(sizeof(t_s_elem));
+	link = &sta->first;
+	while (*link)
+	{
+		if ((*link)->value == x)
+			error(mem);
+		link = &(*link)->next;
+	}
+	elem = malloc(sizeof(*elem));
 	if (!elem)
-		error(mem, 1, NULL, NULL);
+		error(mem);
 	elem->value = x;
-	if (elem == NULL)
-	{
-		exit(EXIT_FAILURE);
-		return ;
-	}
-	if (!sta->first)
-	{
-		elem->next = NULL;
-		sta->first = elem;
-		return ;
-	}
-	temp = sta->first;
-	while (temp->next)
-		temp = temp->next;
-	temp->next = elem;
+	elem->keep = false;
+	elem->t_i = 0;
 	elem->next = NULL;
-	return ;
-}
-
-void	push_end_plus_origin(t_stack *sta, int x, t_s_elem *ori, t_mem *m)
-{
-	t_s_elem	*elem;
-	t_s_elem	*temp;
-
-	elem = (t_s_elem *)malloc(sizeof(t_s_elem));
-	if (!elem)
-		error(m, 1, NULL, NULL);
-	elem->value = x;
-	elem->initial_position = ori;
-	if (elem == NULL)
-	{
-		exit(EXIT_FAILURE);
-		return ;
-	}
-	if (!sta->first)
-	{
-		elem->next = NULL;
-		sta->first = elem;
-		return ;
-	}
-	temp = sta->first;
-	while (temp->next)
-		temp = temp->next;
-	temp->next = elem;
-	elem->next = NULL;
-	return ;
+	*link = elem;
 }
 
 void	pa(t_stack *one, t_stack *two, int print_option, t_mem *mem)
